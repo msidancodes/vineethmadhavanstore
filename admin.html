@@ -25,7 +25,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #msg{color:#d33;min-height:24px}
 p{margin:8px 0}
 </style>
-<style>main{max-width:640px}input,textarea{display:block;width:100%;font:inherit;padding:10px;margin:4px 0 12px;background:var(--tile);color:var(--ink);border:1px solid var(--line)}li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}ul{padding:0}[hidden]{display:none}</style></head><body><main>
+<style>main{max-width:640px}input,textarea{display:block;width:100%;font:inherit;padding:10px;margin:4px 0 12px;background:var(--tile);color:var(--ink);border:1px solid var(--line)}li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}ul{padding:0}[hidden]{display:none}</style></head><body><main>
 <h2>Store admin</h2><p id="status" role="status"></p>
 <form id="login"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Log in</button></form>
 <div id="panel" hidden><button id="out">Log out</button>
@@ -60,7 +60,13 @@ async function load(){
    if(r.error||!r.data.length)return say("Not removed. Check your admin email in setup.sql.");
    if(s.images.length)await db.storage.from("shoes").remove(paths(s.images));
    if(editing&&editing.id===s.id)reset();say("Removed");load()};
-  li.append(t,e,d);return li}));
+  const q=document.createElement("button"),inStock=s.in_stock!==false;
+  q.textContent=inStock?"In stock":"Out of stock";q.style.color=inStock?"#0b7a43":"#d33";t.style.flex="1";
+  q.onclick=async()=>{q.disabled=true;
+   const r=await db.from("shoes").update({in_stock:!inStock}).eq("id",s.id).select();
+   if(r.error||!r.data.length){q.disabled=false;return say(r.error?r.error.message:"Not changed. Check your admin email.")}
+   say(s.name+(inStock?" marked out of stock":" marked in stock"));load()};
+  li.append(t,q,e,d);return li}));
 }
 async function shrink(file){
  const img=await createImageBitmap(file),k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement("canvas");
