@@ -156,6 +156,10 @@
  },
  {
   "id": "65126118-a387-4872-aebc-4a2556d11e10",
+  "in_stock": true,
+  "images": [
+   "images/02e2cfaa-1894-40bb-a379-3385f6bda494.jpg"
+  ],
   "info": "Comme Des Garçons Play X Converse - Unisex - Heart-print Low-top Sneakers -Milk- Cotton ",
   "name": "Comme Des Garçons Play X Converse ",
   "type": "Converse",
@@ -171,8 +175,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T08:26:27.629925+00:00"
  },
  {
