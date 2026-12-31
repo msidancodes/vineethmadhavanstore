@@ -77,6 +77,10 @@
  },
  {
   "id": "c5d1b659-712c-4c67-87d8-4a66601b6383",
+  "in_stock": true,
+  "images": [
+   "images/4acb501e-6bd5-4690-912f-d05e2549386d.jpg"
+  ],
   "info": "We could tell you that it's the OG basketball shoe, created over 100 years ago. Or that the design has largely stayed the same, because why mess with a good thing. Or how it became the unofficial sneaker of all your favorite artists and musicians, who each made it their own. Yeah, we could share a lot of stories, but the one that matters most isn't ours' it's yours. It's how and where you take your Chucks. The legacy is long, but what comes next is up to you. We just make the shoe. You make the stories.\nCanvas Upper Is Lightweight And Durable\nThe Timeless Silhouette You Know And Love\nHigh Profile For Classic Coverage\nMedial Eyelets Enhance Airflow\nClassic All Star Ankle Patch",
   "name": "Chuck Taylor All Star Classic",
   "type": "Converse",
@@ -90,8 +94,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T08:45:37.624648+00:00"
  },
  {
