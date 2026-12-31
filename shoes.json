@@ -1,26 +1,5 @@
 [
  {
-  "id": "cb7508df-209c-4ee2-866b-c3f41cbede31",
-  "in_stock": true,
-  "images": [
-   "images/fe886bd9-1c81-4e69-ac7a-f5b35649ea37.jpg",
-   "images/dbd91073-4cbc-4172-a702-fe46c3451c5e.jpg",
-   "images/cf46d688-3660-4730-bc9d-22a8cdc79720.jpg",
-   "images/488ad5d3-db8c-4c3d-b214-c190e7238207.jpg",
-   "images/11084bcf-6f47-41bf-9e6e-2ecc621dc392.jpg",
-   "images/953760c8-a359-4937-84ea-d1f6419eb4b3.jpg",
-   "images/809a2c11-424c-4c7e-b7a8-bf2bc4f5317b.jpg"
-  ],
-  "name": "CASIO F -91W Fiber strap",
-  "type": "Watches",
-  "price": 599,
-  "color": "Red,Yellow,Grey,Purple,Green,Orange,Yellow,Blue",
-  "sizes": [
-   1
-  ],
-  "info": "CASIO F -91W\nFiber strap\nAll colour available\nPrice 599 free shipping\n\nNew arrival\nGood quality\nSame to original look"
- },
- {
   "id": "a7668672-f639-4fe6-8354-da035d920f42",
   "in_stock": true,
   "images": [
