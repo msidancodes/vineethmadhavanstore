@@ -135,6 +135,10 @@
  },
  {
   "id": "df16a102-9fea-4f01-929c-e536630e0c81",
+  "in_stock": true,
+  "images": [
+   "images/698caaa6-5b8a-43e9-bf33-31ac834bbd92.jpg"
+  ],
   "info": "The collaboration between Converse and PLAY Comme des Garçons began in 2009, merging streetwear and avant-garde fashion sensibilities. This partnership marked a pivotal moment in the evolution of both brands, blending Converse's heritage with Comme des Garçons' innovative design. The alliance has consistently produced highly sought-after footwear, cementing its place in contemporary fashion.",
   "name": "Converse x PLAY Comme des Garçons Chuck 70 Black",
   "type": "Converse",
@@ -150,8 +154,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T08:28:53.861443+00:00"
  },
  {
