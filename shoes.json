@@ -1,1 +1,343 @@
-[]
+[
+	{
+		"id": "a7668672-f639-4fe6-8354-da035d920f42",
+		"info": "Nike Airforce og\n semi u@ premaium leathr top quality\nwith all accerioes and brand box\nsizes \n39 to 45\n2199 free ship",
+		"name": "Nike AirForce",
+		"type": "AirForce",
+		"color": "White",
+		"price": 2199,
+		"sizes": [
+			39,
+			40,
+			41,
+			42,
+			43,
+			44,
+			45
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-28T17:25:38.888241+00:00"
+	},
+	{
+		"id": "cc471768-b00c-4880-a318-2e912597e14c",
+		"info": "PREMIUM QUALITY \n\n*COCA COLA 🥤\n\nSIZE 41-45 \n\n*FREE SHIPPING\n\n1-2 days delivery",
+		"name": "Converse X Coco Cola",
+		"type": "Converse",
+		"color": "Yellow",
+		"price": 2299,
+		"sizes": [
+			41,
+			42,
+			43,
+			44,
+			45
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-27T11:36:59.703054+00:00"
+	},
+	{
+		"id": "183dbd4d-0eff-4f91-b94a-9150be975b16",
+		"info": "PREMIUM QUALITY \n\n*COCA COLA 🥤\n\nSIZE 41-45 \n\n*FREE SHIPPING\n\n1-2 days delivery",
+		"name": "Converse X Coco Cola",
+		"type": "Converse",
+		"color": "White",
+		"price": 2299,
+		"sizes": [
+			41,
+			42,
+			43,
+			44,
+			45
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-27T11:36:18.682968+00:00"
+	},
+	{
+		"id": "706f8b33-8bad-4114-acfa-6daf6fa09b35",
+		"info": "PREMIUM QUALITY \n\nCOCA COLA 🥤\n\nSIZE 41-45 \n\n*FREE SHIPPING\n\n1-2 days delivery ",
+		"name": "Converse X Coco Cola",
+		"type": "Converse",
+		"color": "Red",
+		"price": 2299,
+		"sizes": [
+			41,
+			42,
+			43,
+			44,
+			45
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-27T11:35:15.164144+00:00"
+	},
+	{
+		"id": "c5d1b659-712c-4c67-87d8-4a66601b6383",
+		"info": "We could tell you that it's the OG basketball shoe, created over 100 years ago. Or that the design has largely stayed the same, because why mess with a good thing. Or how it became the unofficial sneaker of all your favorite artists and musicians, who each made it their own. Yeah, we could share a lot of stories, but the one that matters most isn't ours' it's yours. It's how and where you take your Chucks. The legacy is long, but what comes next is up to you. We just make the shoe. You make the stories.\nCanvas Upper Is Lightweight And Durable\nThe Timeless Silhouette You Know And Love\nHigh Profile For Classic Coverage\nMedial Eyelets Enhance Airflow\nClassic All Star Ankle Patch",
+		"name": "Chuck Taylor All Star Classic",
+		"type": "Converse",
+		"color": "AMAZON GREEN/WHITE/WHITE",
+		"price": 2299,
+		"sizes": [
+			39,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:45:37.624648+00:00"
+	},
+	{
+		"id": "981b1558-6c25-4375-b3e1-9587012062f0",
+		"info": "FOR GIRLS BOYS IN STOCK\n\nCONVERSE CHUCK 70 MID NAVY BLUE \n\nShowroom Quality Grtd \nEuro 38-44 \nPRICE 2299 INR\nOriginal Box Pack \nShip Free \n\nGrab soon",
+		"name": " CONVERSE CHUCK 70 MID NAVY BLUE",
+		"type": "Converse",
+		"color": "NavyBlue",
+		"price": 2299,
+		"sizes": [
+			38,
+			39,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:38:33.318784+00:00"
+	},
+	{
+		"id": "f8610bf4-eaf6-4211-9934-41420d9744f3",
+		"info": "Converse Comme des Garçons PLAY x Chuck 70 High Steel Gray 2023",
+		"name": "Converse Comme des Garçons PLAY x Chuck 70 High Steel Gray 2023",
+		"type": "Converse",
+		"color": "Grey",
+		"price": 1899,
+		"sizes": [
+			39,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:32:07.581976+00:00"
+	},
+	{
+		"id": "df16a102-9fea-4f01-929c-e536630e0c81",
+		"info": "The collaboration between Converse and PLAY Comme des Garçons began in 2009, merging streetwear and avant-garde fashion sensibilities. This partnership marked a pivotal moment in the evolution of both brands, blending Converse's heritage with Comme des Garçons' innovative design. The alliance has consistently produced highly sought-after footwear, cementing its place in contemporary fashion.",
+		"name": "Converse x PLAY Comme des Garçons Chuck 70 Black",
+		"type": "Converse",
+		"color": "Black",
+		"price": 1999,
+		"sizes": [
+			36,
+			38,
+			39,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:28:53.861443+00:00"
+	},
+	{
+		"id": "65126118-a387-4872-aebc-4a2556d11e10",
+		"info": "Comme Des Garçons Play X Converse - Unisex - Heart-print Low-top Sneakers -Milk- Cotton ",
+		"name": "Comme Des Garçons Play X Converse ",
+		"type": "Converse",
+		"color": "Milk",
+		"price": 1999,
+		"sizes": [
+			36,
+			37,
+			38,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:26:27.629925+00:00"
+	},
+	{
+		"id": "f209e59b-7d0f-4d9d-86be-5a346852b248",
+		"info": "Comme Des Garçons Play X Converse - Unisex - Heart-print Low-top Sneakers - Black - Cotton -",
+		"name": "Comme Des Garçons Play X Converse",
+		"type": "Converse",
+		"color": "Black",
+		"price": 1999,
+		"sizes": [
+			36,
+			37,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:24:22.228317+00:00"
+	},
+	{
+		"id": "aa574313-bd64-4f2d-a4d3-f55122c76005",
+		"info": "Comme Des Garçons Play X Converse - Unisex - Heart-print Low-top Sneakers - Grey - Cotton - 4",
+		"name": "Comme Des Garçons Play X Converse",
+		"type": "Casual",
+		"color": "Grey",
+		"price": 1999,
+		"sizes": [
+			39,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:22:36.387305+00:00"
+	},
+	{
+		"id": "35042984-b407-4e39-b9a2-45af4274c49b",
+		"info": "CLASSIC CHUCK 70Â WITH A PLAYFUL TWIST.\n\nWear your heart on your shoes with the Converse x Comme des GarÃ§ons PLAY Chuck 70 sneaker. This street-ready style features the premium Chuck details you know and love, paired with a whimsical heart-and-eyes graphic peeking just above the sole. Eye-catching is an understatement.\nCanvas Is Lightweight And Durable.\nTonal Rubber Toe Cap And Contrasting Heelstay For Standout Style.\nLace-Up Design For A Snug Fit\nVulcanized Rubber Sole For Increased Traction\nSignature Heart-And-Eyes Logo Adds A Fun Flair",
+		"name": "Converse x PLAY Comme des Garcons Chuck 70",
+		"type": "Casual",
+		"color": " MILK/RED/BLACK",
+		"price": 1899,
+		"sizes": [
+			39,
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T08:20:15.630869+00:00"
+	},
+	{
+		"id": "e7c74e03-93bb-443d-b18a-897a8f2d3327",
+		"info": "The Converse Chuck 70 is a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s specifications with heavier canvas, better cushioning, and a sturdier rubber build.\n\nKey Specs & Details\n\n• Upper & Structure: Heavyweight canvas (often 12oz / double-ply on classic builds) with a roomier toe box, sidewall stitching, and thicker laces.\n• Comfort & Support: OrthoLite cushioned footbed and a thicker midsole/vulcanized rubber outsole for extra shock absorption and grip.\n• Retro Styling: Higher, varnished off-white (\"egret\") rubber foxing, substantial rubber toe cap, winged tongue, and vintage ankle/heel branding.\n• Fits & Pricing (India): Available in High Top, Low Top, and seasonal/collab variants (typically around ₹3,750–₹9,499 depending on model, material, and discounts, with standard canvas pairs often around ₹5,499–₹6,399). Browse the Converse India Chuck 70 collection for current stock and sizing",
+		"name": "Converse Chuck 70",
+		"type": "Casual",
+		"color": "Red",
+		"price": 2299,
+		"sizes": [
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T07:51:04.855227+00:00"
+	},
+	{
+		"id": "b6926c48-7b20-4d17-92fb-3191935e56b3",
+		"info": "The Converse Chuck 70 is a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s specifications with heavier canvas, better cushioning, and a sturdier rubber build.\n\nKey Specs & Details\n\n• Upper & Structure: Heavyweight canvas (often 12oz / double-ply on classic builds) with a roomier toe box, sidewall stitching, and thicker laces.\n• Comfort & Support: OrthoLite cushioned footbed and a thicker midsole/vulcanized rubber outsole for extra shock absorption and grip.\n• Retro Styling: Higher, varnished off-white (\"egret\") rubber foxing, substantial rubber toe cap, winged tongue, and vintage ankle/heel branding.\n• Fits & Pricing (India): Available in High Top, Low Top, and seasonal/collab variants (typically around ₹3,750–₹9,499 depending on model, material, and discounts, with standard canvas pairs often around ₹5,499–₹6,399). Browse the Converse India Chuck 70 collection for current stock and sizing",
+		"name": "Converse Chuck 70",
+		"type": "Casual",
+		"color": "Burgundy",
+		"price": 2299,
+		"sizes": [
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T07:49:13.28842+00:00"
+	},
+	{
+		"id": "94abcf12-61dc-496f-97be-352e02a9c8ff",
+		"info": "The Converse Chuck 70 is a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s basketball-era specs with heavier materials, extra cushioning, and a glossier vintage finish.\n• Upper & Build: Heavyweight canvas (often double-ply/vintage-grade) with reinforced sidewall stitching and a roomier toe box for sturdier everyday wear.\n• Comfort: OrthoLite cushioning insole and thicker cotton laces compared to standard entry-level Chucks.\n• Sole & Foxing: Higher rubber foxing tape, a chunkier rubber toe cap, and a varnished off-white/egret midsole for a retro sheen.\n• Details: Vintage-style heel license plate and ankle patch (varies by high-, mid-, or low-top cut and seasonal/leather editions)",
+		"name": "Converse Chuck 70",
+		"type": "Casual",
+		"color": "Sky Blue",
+		"price": 2299,
+		"sizes": [
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T07:46:43.219301+00:00"
+	},
+	{
+		"id": "6c3289e7-3281-441e-8f91-8b16de80831d",
+		"info": "The Converse Chuck 70 is a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s basketball-era specs with heavier materials, extra cushioning, and a glossier vintage finish.\n• Upper & Build: Heavyweight canvas (often double-ply/vintage-grade) with reinforced sidewall stitching and a roomier toe box for sturdier everyday wear.\n• Comfort: OrthoLite cushioning insole and thicker cotton laces compared to standard entry-level Chucks.\n• Sole & Foxing: Higher rubber foxing tape, a chunkier rubber toe cap, and a varnished off-white/egret midsole for a retro sheen.\n• Details: Vintage-style heel license plate and ankle patch (varies by high-, mid-, or low-top cut and seasonal/leather editions)",
+		"name": "Converse Chuck 70",
+		"type": "Casual",
+		"color": "Blue",
+		"price": 2299,
+		"sizes": [
+			40,
+			41,
+			42,
+			43,
+			44,
+			45
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T07:44:10.656164+00:00"
+	},
+	{
+		"id": "f8d83a94-882a-4d2f-9b16-a0481a741005",
+		"info": "The Converse Chuck 70 is a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s basketball-era specs with heavier materials, extra cushioning, and a glossier vintage finish.\n• Upper & Build: Heavyweight canvas (often double-ply/vintage-grade) with reinforced sidewall stitching and a roomier toe box for sturdier everyday wear.\n• Comfort: OrthoLite cushioning insole and thicker cotton laces compared to standard entry-level Chucks.\n• Sole & Foxing: Higher rubber foxing tape, a chunkier rubber toe cap, and a varnished off-white/egret midsole for a retro sheen.\n• Details: Vintage-style heel license plate and ankle patch (varies by high-, mid-, or low-top cut and seasonal/leather editions)",
+		"name": "Converse Chuck 70 ",
+		"type": "Casual",
+		"color": "Beige",
+		"price": 2299,
+		"sizes": [
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T07:40:01.665289+00:00"
+	},
+	{
+		"id": "b5dfd7d0-fdab-4684-903f-70265148cea0",
+		"info": "The Converse Chuck 70 is  [Highlight start] a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s basketball-era specs with heavier materials, extra cushioning, and a glossier vintage finish [Highlight end] .⁠converse.in +2\n• Upper & Build: Heavyweight canvas (often double-ply/vintage-grade) with reinforced sidewall stitching and a roomier toe box for sturdier everyday wear.⁠VegNonVeg +3\n• Comfort: OrthoLite cushioning insole and thicker cotton laces compared to standard entry-level Chucks.⁠converse.in +2\n• Sole & Foxing: Higher rubber foxing tape, a chunkier rubber toe cap, and a varnished off-white/egret midsole for a retro sheen. \n• Details: Vintage-style heel license plate and ankle patch (varies by high-, mid-, or low-top cut and seasonal/leather editions)",
+		"name": "Converse Chuck 70",
+		"type": "Casual",
+		"color": "Black",
+		"price": 2299,
+		"sizes": [
+			40,
+			41,
+			42,
+			43,
+			44
+		],
+		"images": [],
+		"in_stock": true,
+		"created_at": "2026-12-24T07:38:26.562323+00:00"
+	}
+]
