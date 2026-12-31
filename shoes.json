@@ -253,6 +253,10 @@
  },
  {
   "id": "b6926c48-7b20-4d17-92fb-3191935e56b3",
+  "in_stock": true,
+  "images": [
+   "images/13f2de31-138d-459b-8343-d57e354a5395.jpg"
+  ],
   "info": "The Converse Chuck 70 is a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s specifications with heavier canvas, better cushioning, and a sturdier rubber build.\n\nKey Specs & Details\n\n• Upper & Structure: Heavyweight canvas (often 12oz / double-ply on classic builds) with a roomier toe box, sidewall stitching, and thicker laces.\n• Comfort & Support: OrthoLite cushioned footbed and a thicker midsole/vulcanized rubber outsole for extra shock absorption and grip.\n• Retro Styling: Higher, varnished off-white (\"egret\") rubber foxing, substantial rubber toe cap, winged tongue, and vintage ankle/heel branding.\n• Fits & Pricing (India): Available in High Top, Low Top, and seasonal/collab variants (typically around ₹3,750–₹9,499 depending on model, material, and discounts, with standard canvas pairs often around ₹5,499–₹6,399). Browse the Converse India Chuck 70 collection for current stock and sizing",
   "name": "Converse Chuck 70",
   "type": "Casual",
@@ -265,8 +269,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T07:49:13.28842+00:00"
  },
  {
