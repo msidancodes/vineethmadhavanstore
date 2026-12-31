@@ -216,6 +216,10 @@
  },
  {
   "id": "35042984-b407-4e39-b9a2-45af4274c49b",
+  "in_stock": true,
+  "images": [
+   "images/eb72b19b-c915-4a3c-95a2-316350555c03.jpg"
+  ],
   "info": "CLASSIC CHUCK 70Â WITH A PLAYFUL TWIST.\n\nWear your heart on your shoes with the Converse x Comme des GarÃ§ons PLAY Chuck 70 sneaker. This street-ready style features the premium Chuck details you know and love, paired with a whimsical heart-and-eyes graphic peeking just above the sole. Eye-catching is an understatement.\nCanvas Is Lightweight And Durable.\nTonal Rubber Toe Cap And Contrasting Heelstay For Standout Style.\nLace-Up Design For A Snug Fit\nVulcanized Rubber Sole For Increased Traction\nSignature Heart-And-Eyes Logo Adds A Fun Flair",
   "name": "Converse x PLAY Comme des Garcons Chuck 70",
   "type": "Casual",
@@ -229,8 +233,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T08:20:15.630869+00:00"
  },
  {
