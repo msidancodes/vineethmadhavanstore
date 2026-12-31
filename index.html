@@ -88,7 +88,7 @@ app.textContent="Loading shoes…";
   if(error)throw error;
   SHOES=data.map(s=>({...s,name:esc(s.name),type:esc(s.type),color:esc(s.color),info:esc(s.info),raw:s}));
   addEventListener("hashchange",route);route();
- }catch(e){app.textContent="Could not load the shoes. Please refresh in a moment."}
+ }catch(e){console.error(e);app.textContent="Could not load the shoes. Reason: "+(e.message||e)}
 })();
 </script>
 </body>
