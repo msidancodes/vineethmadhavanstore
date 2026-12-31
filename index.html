@@ -33,6 +33,7 @@ p{margin:8px 0}
 header{gap:12px}.logo{min-width:0;overflow-wrap:anywhere;line-height:1.2}header span{flex:none;white-space:nowrap;line-height:1.2}
 @media(max-width:600px){header,main,footer{padding-left:12px;padding-right:12px}.logo{font-size:clamp(13px,4.2vw,18px);font-stretch:100%}header span{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}.grid a{font-size:14px;overflow-wrap:anywhere}.grid .pic{font-size:56px}}
 .oos{color:#d33;font-weight:600}.order:disabled{background:var(--tile);color:var(--mute);cursor:not-allowed}
+.slider{position:relative;min-width:0}.pic.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.pic.strip img{flex:0 0 100%;scroll-snap-align:start}.dots{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}.dots i{width:6px;height:6px;border-radius:9px;background:#0004}.dots i.on{background:#111}.grid>a{min-width:0}
 </style>
 </head>
 <body>
@@ -47,10 +48,20 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const app=document.getElementById("app");
 const money=n=>"₹"+n.toLocaleString("en-IN");
 const pic=s=>`<div class="pic">${s.images[0]?`<img src="${s.images[0]}" alt="${s.name}">`:"👟"}</div>`;
+const cardPic=s=>s.images.length<2?pic(s):`<div class="slider"><div class="pic strip">${s.images.map(i=>`<img src="${i}" alt="${s.name}" loading="lazy">`).join("")}</div><div class="dots">${s.images.map((i,n)=>`<i class="${n?"":"on"}"></i>`).join("")}</div></div>`;
+function sliders(){
+ app.querySelectorAll(".strip").forEach(t=>{
+  const d=[...t.nextElementSibling.children];
+  t.onscroll=()=>{const n=Math.round(t.scrollLeft/t.clientWidth);d.forEach((x,i)=>x.classList.toggle("on",i===n))};
+  t.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=t.getBoundingClientRect();t.scrollLeft=Math.min(d.length-1,Math.floor((e.clientX-r.left)/r.width*d.length))*t.clientWidth};
+  t.onpointerleave=e=>{if(e.pointerType==="mouse")t.scrollLeft=0};
+ });
+}
 let filter="All",size=null;
 function home(){
  const types=["All",...new Set(SHOES.map(s=>s.type))];
- app.innerHTML=`<h1>Find your next pair</h1><nav>${types.map(t=>`<button data-t="${t}" aria-pressed="${t===filter}">${t}</button>`).join("")}</nav><div class="grid">${SHOES.filter(s=>filter==="All"||s.type===filter).map(s=>`<a href="#${s.id}">${pic(s)}<b>${s.name}</b><div class="mute">${s.type} shoe</div><b>${money(s.price)}</b>${s.in_stock===false?`<div class="oos">Out of stock</div>`:""}</a>`).join("")}</div>`;
+ app.innerHTML=`<h1>Find your next pair</h1><nav>${types.map(t=>`<button data-t="${t}" aria-pressed="${t===filter}">${t}</button>`).join("")}</nav><div class="grid">${SHOES.filter(s=>filter==="All"||s.type===filter).map(s=>`<a href="#${s.id}">${cardPic(s)}<b>${s.name}</b><div class="mute">${s.type} shoe</div><b>${money(s.price)}</b>${s.in_stock===false?`<div class="oos">Out of stock</div>`:""}</a>`).join("")}</div>`;
+ sliders();
  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{filter=b.dataset.t;home()});
 }
 function detail(s){
