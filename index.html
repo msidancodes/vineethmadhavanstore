@@ -40,7 +40,6 @@ header{gap:12px}.logo{min-width:0;overflow-wrap:anywhere;line-height:1.2}header 
 <header><a class="logo" href="#">vineethmadhavanstore</a><span class="mute">Order on WhatsApp</span></header>
 <main id="app"></main>
 <footer class="mute">Prices in Indian rupees. Tap a shoe to see details and order.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 let SHOES=[];
@@ -83,12 +82,11 @@ function route(){const s=SHOES.find(x=>x.id===location.hash.slice(1));s?detail(s
 app.textContent="Loading shoes…";
 (async()=>{
  try{
-  const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  const {data,error}=await db.from("shoes").select("*").order("created_at",{ascending:false});
-  if(error)throw error;
-  SHOES=data.map(s=>({...s,name:esc(s.name),type:esc(s.type),color:esc(s.color),info:esc(s.info),raw:s}));
+  const r=await fetch("shoes.json",{cache:"no-cache"});
+  if(!r.ok)throw new Error("shoes.json not found");
+  SHOES=(await r.json()).map(s=>({...s,name:esc(s.name),type:esc(s.type),color:esc(s.color),info:esc(s.info),raw:s}));
   addEventListener("hashchange",route);route();
- }catch(e){console.error(e);app.textContent="Could not load the shoes. Reason: "+(e.message||e)}
+ }catch(e){app.textContent="Could not load the shoes. Reason: "+e.message}
 })();
 </script>
 </body>

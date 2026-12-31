@@ -27,66 +27,91 @@ p{margin:8px 0}
 </style>
 <style>main{max-width:640px}input,textarea{display:block;width:100%;font:inherit;padding:10px;margin:4px 0 12px;background:var(--tile);color:var(--ink);border:1px solid var(--line)}li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}ul{padding:0}[hidden]{display:none}</style></head><body><main>
 <h2>Store admin</h2><p id="status" role="status"></p>
-<form id="login"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Log in</button></form>
+<form id="login"><input name="token" type="password" placeholder="Paste your GitHub token" required><button>Log in</button></form>
 <div id="panel" hidden><button id="out">Log out</button>
 <form id="f"><h2 id="heading">Add a shoe</h2>
 <input name="name" placeholder="Name" required><input name="type" placeholder="Category (Running, Casual…)" required><input name="price" type="number" min="1" placeholder="Price in ₹" required><input name="color" placeholder="Colour" required><input name="sizes" placeholder="UK sizes, e.g. 6,7,8,9" required><textarea name="info" placeholder="Description"></textarea>
 <label>Photos (choosing new ones replaces the old)<input name="photos" type="file" accept="image/*" multiple></label>
 <button id="save">Save shoe</button> <button type="button" id="cancel">Clear</button></form>
 <h2>Your shoes</h2><ul id="list"></ul></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
 <script>
+const REPO="msidancodes/vineethmadhavanstore";
 const $=id=>document.getElementById(id), f=$("f"), say=t=>$("status").textContent=t;
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let editing=null;
-const paths=urls=>urls.map(u=>u.split("/public/shoes/")[1]).filter(Boolean);
-function reset(){editing=null;f.reset();$("heading").textContent="Add a shoe"}
-async function show(){
- const {data:{session}}=await db.auth.getSession();
- $("login").hidden=!!session;$("panel").hidden=!session;
- if(session)load();
+let token="",branch="main",editing=null,busy=false;
+try{token=localStorage.getItem("ghToken")||""}catch(e){}
+
+async function gh(path,method="GET",body,raw){
+ const r=await fetch("https://api.github.com/repos/"+REPO+path,{method,cache:"no-store",body:body&&JSON.stringify(body),
+  headers:{Authorization:"Bearer "+token,Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json"}});
+ if(!r.ok){const e=new Error("GitHub error "+r.status+": "+((await r.json().catch(()=>({}))).message||""));e.status=r.status;throw e}
+ return r.json();
 }
-async function load(){
- const {data,error}=await db.from("shoes").select("*").order("created_at",{ascending:false});
- if(error)return say(error.message);
- $("list").replaceChildren(...data.map(s=>{
-  const li=document.createElement("li"),t=document.createElement("span");t.textContent=s.name+" · ₹"+s.price;
-  const e=document.createElement("button"),d=document.createElement("button");e.textContent="Edit";d.textContent="Remove";
+async function read(){
+ const head=(await gh("/git/ref/heads/"+branch)).object.sha;
+ let shoes=[];
+ try{shoes=await gh("/contents/shoes.json?ref="+head,"GET",null,true)}catch(e){if(e.status!==404)throw e}
+ return {head,shoes};
+}
+/* one save = one commit: shoe list, new photos and removed photos together */
+async function commit(message,change){
+ const {head,shoes}=await read(), {list,files=[],remove=[]}=change(shoes);
+ const base=(await gh("/git/commits/"+head)).tree.sha;
+ const tree=[{path:"shoes.json",mode:"100644",type:"blob",content:JSON.stringify(list,null,1)}];
+ for(const x of files){const b=await gh("/git/blobs","POST",{content:x.data,encoding:"base64"});tree.push({path:x.path,mode:"100644",type:"blob",sha:b.sha})}
+ for(const path of remove)tree.push({path,mode:"100644",type:"blob",sha:null});
+ const t=await gh("/git/trees","POST",{base_tree:base,tree});
+ const c=await gh("/git/commits","POST",{message,tree:t.sha,parents:[head]});
+ await gh("/git/refs/heads/"+branch,"PATCH",{sha:c.sha});
+ render(list);
+}
+async function run(button,work,done){
+ if(busy)return;busy=true;button.disabled=true;say("Saving…");
+ try{await work();say(done)}catch(e){say(e.message)}
+ busy=false;button.disabled=false;
+}
+function reset(){editing=null;f.reset();$("heading").textContent="Add a shoe"}
+function render(shoes){
+ $("list").replaceChildren(...shoes.map(s=>{
+  const li=document.createElement("li"),t=document.createElement("span"),q=document.createElement("button"),e=document.createElement("button"),d=document.createElement("button");
+  t.textContent=s.name+" · ₹"+s.price;t.style.flex="1";
+  const inStock=s.in_stock!==false;q.textContent=inStock?"In stock":"Out of stock";q.style.color=inStock?"#0b7a43":"#d33";
+  e.textContent="Edit";d.textContent="Remove";
+  q.onclick=()=>run(q,()=>commit("Stock: "+s.name,l=>({list:l.map(x=>x.id===s.id?{...x,in_stock:!inStock}:x)})),"Saved. The shop updates in a minute or two.");
   e.onclick=()=>{editing=s;f.reset();for(const k of ["name","type","price","color","info"])f.elements[k].value=s[k];f.elements.sizes.value=s.sizes.join(",");$("heading").textContent="Edit shoe";scrollTo(0,0)};
-  d.onclick=async()=>{
+  d.onclick=()=>{
    if(d.textContent!=="Tap again to remove"){d.textContent="Tap again to remove";return}
-   const r=await db.from("shoes").delete().eq("id",s.id).select();
-   if(r.error||!r.data.length)return say("Not removed. Check your admin email in setup.sql.");
-   if(s.images.length)await db.storage.from("shoes").remove(paths(s.images));
-   if(editing&&editing.id===s.id)reset();say("Removed");load()};
-  const q=document.createElement("button"),inStock=s.in_stock!==false;
-  q.textContent=inStock?"In stock":"Out of stock";q.style.color=inStock?"#0b7a43":"#d33";t.style.flex="1";
-  q.onclick=async()=>{q.disabled=true;
-   const r=await db.from("shoes").update({in_stock:!inStock}).eq("id",s.id).select();
-   if(r.error||!r.data.length){q.disabled=false;return say(r.error?r.error.message:"Not changed. Check your admin email.")}
-   say(s.name+(inStock?" marked out of stock":" marked in stock"));load()};
+   run(d,()=>commit("Remove "+s.name,l=>{const x=l.find(y=>y.id===s.id);return {list:l.filter(y=>y.id!==s.id),remove:x?x.images:[]}}),"Removed.");
+  };
   li.append(t,q,e,d);return li}));
 }
 async function shrink(file){
  const img=await createImageBitmap(file),k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement("canvas");
  c.width=img.width*k;c.height=img.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
- return new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+ return c.toDataURL("image/jpeg",.82).split(",")[1];
 }
-$("login").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));say(error?error.message:"");show()};
-$("out").onclick=async()=>{await db.auth.signOut();show()};
-$("cancel").onclick=reset;
-f.onsubmit=async e=>{e.preventDefault();$("save").disabled=true;say("Saving…");
+async function show(){
+ $("login").hidden=false;$("panel").hidden=true;
+ if(!token)return;
  try{
-  const v=Object.fromEntries(new FormData(f)),old=editing;delete v.photos;
-  v.price=+v.price;v.sizes=v.sizes.split(",").map(n=>parseInt(n)).filter(Boolean);
-  const files=[...f.elements.photos.files];
-  if(files.length){v.images=[];for(const file of files){const p=crypto.randomUUID()+".jpg";const u=await db.storage.from("shoes").upload(p,await shrink(file),{contentType:"image/jpeg"});if(u.error)throw u.error;v.images.push(db.storage.from("shoes").getPublicUrl(p).data.publicUrl)}}
-  const r=await (old?db.from("shoes").update(v).eq("id",old.id):db.from("shoes").insert(v)).select();
-  if(r.error)throw r.error;if(!r.data.length)throw new Error("Not saved. Check your admin email.");
-  if(old&&files.length&&old.images.length)await db.storage.from("shoes").remove(paths(old.images));
-  reset();say("Saved. It is now on your store.");load();
- }catch(err){say(err.message)}
- $("save").disabled=false};
+  branch=(await gh("")).default_branch;
+  render((await read()).shoes);
+  $("login").hidden=true;$("panel").hidden=false;say("");
+ }catch(e){say(e.message)}
+}
+$("login").onsubmit=e=>{e.preventDefault();token=e.target.elements.token.value.trim();try{localStorage.setItem("ghToken",token)}catch(x){}e.target.reset();show()};
+$("out").onclick=()=>{token="";try{localStorage.removeItem("ghToken")}catch(x){}show()};
+$("cancel").onclick=reset;
+f.onsubmit=e=>{e.preventDefault();run($("save"),async()=>{
+ const v=Object.fromEntries(new FormData(f)),id=editing?editing.id:crypto.randomUUID();delete v.photos;
+ v.price=+v.price;v.sizes=v.sizes.split(",").map(n=>parseInt(n)).filter(Boolean);
+ const files=[];
+ for(const file of f.elements.photos.files)files.push({path:"images/"+crypto.randomUUID()+".jpg",data:await shrink(file)});
+ if(files.length)v.images=files.map(x=>x.path);
+ await commit("Save "+v.name,list=>{
+  const old=list.find(x=>x.id===id),shoe={id,in_stock:true,images:[],...old,...v};
+  return {list:old?list.map(x=>x.id===id?shoe:x):[shoe,...list],files,remove:old&&files.length?old.images:[]};
+ });
+ reset();
+},"Saved. The shop updates in a minute or two.")};
 show();
 </script></body></html>
