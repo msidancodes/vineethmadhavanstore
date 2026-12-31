@@ -326,6 +326,10 @@
  },
  {
   "id": "b5dfd7d0-fdab-4684-903f-70265148cea0",
+  "in_stock": true,
+  "images": [
+   "images/99c3d1c8-7fa4-44c8-aae8-65fa790c155a.jpg"
+  ],
   "info": "The Converse Chuck 70 is  [Highlight start] a heritage-built upgrade to the classic Chuck Taylor All Star, re-crafted to 1970s basketball-era specs with heavier materials, extra cushioning, and a glossier vintage finish [Highlight end] .⁠converse.in +2\n• Upper & Build: Heavyweight canvas (often double-ply/vintage-grade) with reinforced sidewall stitching and a roomier toe box for sturdier everyday wear.⁠VegNonVeg +3\n• Comfort: OrthoLite cushioning insole and thicker cotton laces compared to standard entry-level Chucks.⁠converse.in +2\n• Sole & Foxing: Higher rubber foxing tape, a chunkier rubber toe cap, and a varnished off-white/egret midsole for a retro sheen. \n• Details: Vintage-style heel license plate and ankle patch (varies by high-, mid-, or low-top cut and seasonal/leather editions)",
   "name": "Converse Chuck 70",
   "type": "Casual",
@@ -338,8 +342,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T07:38:26.562323+00:00"
  }
 ]
