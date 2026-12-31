@@ -116,6 +116,10 @@
  },
  {
   "id": "f8610bf4-eaf6-4211-9934-41420d9744f3",
+  "in_stock": true,
+  "images": [
+   "images/95647c51-cd7c-443d-9abc-e1730ea7c5d6.jpg"
+  ],
   "info": "Converse Comme des Garçons PLAY x Chuck 70 High Steel Gray 2023",
   "name": "Converse Comme des Garçons PLAY x Chuck 70 High Steel Gray 2023",
   "type": "Converse",
@@ -129,8 +133,6 @@
    43,
    44
   ],
-  "images": [],
-  "in_stock": true,
   "created_at": "2026-12-24T08:32:07.581976+00:00"
  },
  {
